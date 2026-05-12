@@ -1,0 +1,16 @@
+services:
+  flask:
+    build:
+      context: ./flask
+      dockerfile: Dockerfile
+    expose:
+      - "8080"
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - flask

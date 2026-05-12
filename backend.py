@@ -2,9 +2,10 @@ from flask import Flask
 
 app = Flask(__name__)
 
-@app.route("/")
-def bienvenida():
-    return '<p>Hola!</p>'
+@app.route("/bienvenida/<nombre>")
+def bienvenida(nombre):
+    return '<p>Hola, {}!</p>'.format(nombre)
+
 
 @app.route("/calculadora")
 def lista():
@@ -38,7 +39,7 @@ def multiplicacion(num1, num2):
 @app.route("/calculadora/division/<num1>/<num2>")
 def division(num1, num2):
     if float(num2) == 0:
-        return '<p>Error: División por cero</p>'
+        return '<p>Error: División entre cero</p>'
     result = float(num1) / float(num2)
     return '<p>{} / {} = {}</p>'.format(num1, num2, result)
 
